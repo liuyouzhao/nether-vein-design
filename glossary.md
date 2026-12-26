@@ -10,4 +10,4 @@
 | Apprentice | Background: a student who learns from a master |
 | Pickpocket | Background: a child or teen who steals small things |
 | Brawler | Background: a street kid who likes to fight |
-| Vein | One level of the world, from the Surface down to B21 |
+| Depth | One level of the world, from the Surface down to B21 |

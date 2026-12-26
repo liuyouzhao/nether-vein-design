@@ -1,8 +1,8 @@
-# Veins
+# Depths
 
-A Vein is one level of the world, from the Surface down to B21.
+A Depth is one level of the world, from the Surface down to B21.
 
-| Vein | Name |
+| Depth | Name |
 | --- | --- |
 | Surface | The Outpost |
 | B1 | The Cellar |
@@ -27,6 +27,6 @@ A Vein is one level of the world, from the Surface down to B21.
 | B20 | The Bottomless Pit |
 | B21 | The Heart of the World |
 
-The picture shows the Veins in the same order, from top to bottom.
+The picture shows the Depths in the same order, from top to bottom.
 
-![All Veins from the Surface to B21](dungeon_veins.png)
+![All Depths from the Surface to B21](dungeon_depths.png)
