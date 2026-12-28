@@ -3,7 +3,7 @@
 Attributes are numbers that describe the [character](../../).
 There are two groups:
 
-- **Internal Attributes**: Strength, Intelligence and Agility
+- **Internal Attributes**: Strength, Intelligence and Dexterity
 - **External Attributes**: calculated with formulas that can use Internal Attributes, equipment and buffs
 
 There are no roles or classes.
@@ -12,9 +12,9 @@ There are no roles or classes.
 
 | Attribute | Abbreviation | Definition |
 | --- | --- | --- |
-| Strength | STR | The character's physical strength. Increases physical damage. |
-| Intelligence | INT | The character's intelligence. Increases MP and magic damage. |
-| Agility | AGI | The character's agility. Increases running speed and attack speed. |
+| Strength | STR | The character's physical strength. Increases HP, SP, carry capacity and running speed. Can increase physical damage and attack speed, depending on the weapon's weights. |
+| Intelligence | INT | The character's intelligence. Increases MP and magic damage. Can increase physical damage and attack speed, depending on the weapon's weights. |
+| Dexterity | DEX | The character's dexterity. Increases dodge rate, hit rate, critical strike and running speed. Can increase physical damage and attack speed, depending on the weapon's weights. |
 
 ## External Attributes
 
@@ -22,19 +22,75 @@ There are no roles or classes.
 | --- | --- |
 | HP | The amount of damage the character can take. |
 | MP | The amount of magic available to spend. |
+| SP | The amount of stamina available to spend. |
 | Physical damage | The physical damage the character deals. |
 | Magic damage | The magic damage the character deals. |
 | Attack speed | How fast the character makes physical attacks. |
 | Running speed | How fast the character runs. |
 | Armour | Reduces physical damage taken. |
 | Magic resistance | Reduces magic damage taken. |
-| Critical strike | The chance for an attack to be a critical strike, as a percentage (25 means 25%). |
+| Dodge rate | The chance to dodge a physical attack. Reduced by the weight carried. |
+| Hit rate | The chance for a weapon attack to hit. |
+| Critical strike | The chance for a physical attack to be a critical strike (0.25 means 25%). |
+| Carry capacity | The weight the character can carry. |
 
 ## Value rules
 
-- All values are integers. Formula results are rounded down.
+- Rates (dodge rate, hit rate, critical strike and magic resistance) are decimals from 0 to 1.
+- Running speed and attack speed can be decimals.
+- All other values are integers. Their formula results are rounded down.
 - Internal Attributes have a minimum of 1 and no maximum.
-- External Attributes have no minimum or maximum.
+- Dodge rate is limited to 0–67%, hit rate to 0–100% and critical strike to 0–45%.
+
+## Formulas
+
+E is the equipment bonus and B is the buff bonus. Each attribute has its own E and B, which are added directly.
+
+```text
+HP               = STR * 10 + E + B
+MP               = INT * 10 + E + B
+SP               = STR * 10 + E + B
+Physical damage  = W_STR * STR + W_DEX * DEX + W_INT * INT + weapon damage + E + B
+Magic damage     = INT * 10 + E + B
+Magic resistance = clamp(E + B, 0, 1)
+Armour           = E + B
+Carry capacity   = STR * 10 + E + B
+```
+
+W_STR, W_DEX and W_INT are the weapon's damage weights. Weapon damage is a range, so physical damage is also a range.
+
+```text
+Load ratio       = weight carried / max(1, Carry capacity)
+Dodge rate       = clamp(DEX / 180 * 0.67 + E + B - 0.15 * Load ratio, 0, 0.67)
+Hit rate         = clamp(DEX / 180 + E + B, 0, 1)
+Critical strike  = clamp(DEX / 180 * 0.45 + E + B, 0, 0.45)
+Running speed    = (171 + 0.65 * STR + 0.85 * DEX) * (1 - 0.32 * clamp(Load ratio, 0, 1)) + E + B
+Attack speed     = (1 + (S_STR * STR + S_DEX * DEX + S_INT * INT) / 180) / weapon base attack interval + E + B
+```
+
+clamp(x, min, max) keeps x between min and max.
+
+Dodge rate, hit rate and critical strike grow evenly with DEX. At DEX 180, DEX alone reaches the limit, but the weight carried still reduces dodge rate.
+
+S_STR, S_DEX and S_INT are the weapon's swing speed weights. Attack speed is in attacks per second.
+
+The 0.15 load penalty for dodge rate and all numbers in the running speed and attack speed formulas are prototype values, not final. The character can also walk, at 58% of running speed (prototype value).
+
+## Damage taken
+
+```text
+Normal hit      = damage - Armour * (1 - penetration)
+Critical strike = 2 * damage - Armour * (1 - min(1, 2 * penetration))
+Magic           = Magic damage * (1 - Magic resistance)
+```
+
+- Damage is a value picked from the attacker's physical damage range.
+- Penetration belongs to the weapon and is a decimal from 0 to 1.
+- Some weapons ignore armour completely on a critical strike.
+- A physical attack rolls hit rate, then the target's dodge rate, then critical strike. Magic makes none of these rolls, so it cannot be a critical strike.
+- In the prototype, final damage is at least 0 and is rounded to the nearest integer.
+
+At 0 HP, a death event is triggered.
 
 ## What sets and changes values
 
@@ -48,10 +104,6 @@ If a change would push an Internal Attribute below 1, the value stops at 1. Undo
 
 ## Open items
 
-- Formulas for External Attributes, to be designed later in a separate `formulas.md`
-- How equipment and buffs change External Attributes directly
-- What happens at 0 HP
-- Whether critical strikes apply to physical attacks, magic attacks or both
-- Whether the character can walk as well as run
-- Glossary location
+- Final values for the dodge rate load penalty, running speed, walking speed and attack speed
+- Final minimum damage and rounding of final damage
 - Genre and combat style
