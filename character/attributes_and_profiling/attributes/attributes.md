@@ -64,7 +64,7 @@ Load ratio       = weight carried / max(1, Carry capacity)
 Dodge rate       = clamp(DEX / 180 * 0.67 + E + B - 0.15 * Load ratio, 0, 0.67)
 Hit rate         = clamp(DEX / 180 + E + B, 0, 1)
 Critical strike  = clamp(DEX / 180 * 0.45 + E + B, 0, 0.45)
-Running speed    = (171 + 0.65 * STR + 0.85 * DEX) * (1 - 0.32 * clamp(Load ratio, 0, 1)) + E + B
+Running speed    = (171 + 0.65 * STR + 0.85 * DEX + E + B) * (1 - 0.32 * clamp(Load ratio, 0, 1))
 Attack speed     = (1 + (S_STR * STR + S_DEX * DEX + S_INT * INT) / 180) / weapon base attack interval + E + B
 ```
 
