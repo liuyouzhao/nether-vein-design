@@ -62,7 +62,7 @@ W_STR, W_DEX and W_INT are the weapon's damage weights. Weapon damage is a range
 ```text
 Load ratio           = weight carried / max(1, Carry capacity)
 Dodge rate           = clamp(DEX / 180 * 0.67 + E + B - 0.15 * Load ratio, 0, 0.67)
-Hit rate             = clamp(DEX / 180 + E + B, 0, 1)
+Hit rate             = clamp(0.7 + DEX / 180 * 0.3 + E + B, 0, 1)
 Critical strike rate = clamp(DEX / 180 * 0.45 + E + B, 0, 0.45)
 Running speed        = (171 + 0.65 * STR + 0.85 * DEX + E + B) * (1 - 0.32 * clamp(Load ratio, 0, 1))
 Attack speed         = (1 + (S_STR * STR + S_DEX * DEX + S_INT * INT) / 180) / weapon base attack interval + E + B
@@ -70,11 +70,23 @@ Attack speed         = (1 + (S_STR * STR + S_DEX * DEX + S_INT * INT) / 180) / w
 
 clamp(x, min, max) keeps x between min and max.
 
-Dodge rate, hit rate and critical strike rate grow evenly with DEX. At DEX 180, DEX alone reaches the limit, but the weight carried still reduces dodge rate.
+Dodge rate, hit rate and critical strike rate grow evenly with DEX. Hit rate starts from a base of 0.7. At DEX 180, DEX alone reaches the limit, but the weight carried still reduces dodge rate.
 
 S_STR, S_DEX and S_INT are the weapon's swing speed weights. Attack speed is in attacks per second.
 
 The 0.15 load penalty for dodge rate and all numbers in the running speed and attack speed formulas are prototype values, not final. The character can also walk, at 58% of running speed (prototype value).
+
+## Weight
+
+A character can carry more than its Carry capacity, but then it moves worse.
+
+| Load | Load ratio | Movement |
+| --- | --- | --- |
+| Normal | Up to 100% | Can run |
+| Heavily Weighted | Above 100% | Can only walk |
+| Overweighted | Above 150% | Cannot move |
+
+There is no other limit for the inventory.
 
 ## Damage taken
 
@@ -95,7 +107,7 @@ At 0 HP, a death event is triggered.
 ## What sets and changes values
 
 - **Character background** determines the starting values of Internal Attributes. This is part of Profiling.
-- **Character progression**: the player assigns points to Internal Attributes.
+- **Character progression**: the player assigns points to Internal Attributes. The maximum level is 60, and every level gives 3 points. Assigned points cannot be taken back.
 - **[Items & equipment](../../../items_and_equipment/)** and **buffs** can change Internal and External Attributes directly. The change is undone when the item is removed or the buff ends.
 
 **Buffs** are temporary effects, both positive and negative.
