@@ -22,6 +22,7 @@ This is the minimum design. More sub-systems will be attached later.
 | --- | --- |
 | [`enemies/`](enemies/) | Enemies |
 | [`items_and_equipment/`](items_and_equipment/) | Items & equipment |
+| [`combat/`](combat/) | Combat |
 | [`dungeon/`](dungeon/) | Dungeon |
 | [`character/`](character/) | Character |
 | [`character/attributes_and_profiling/`](character/attributes_and_profiling/) | Character attributes & profiling |
