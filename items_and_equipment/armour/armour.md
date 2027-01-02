@@ -182,20 +182,37 @@ An axe with 200 Cutting damage and 100 Blunt damage hits the plate above.
 ## Order of an attack
 
 1. Hit rate: the attack can miss.
-2. Dodge rate: the target can dodge, but not an arrow.
-3. Body part.
-4. Block with a shield, or parry with a weapon, but not an arrow. A
-   parry ends the attack. A blocked hit cannot be a critical strike.
-5. Without a block, Critical strike rate.
+2. The [passive skills and buffs](../../combat/combat.md#passive-skills-and-buffs-in-an-attack)
+   of the target.
+3. Dodge rate: the target can dodge, but not an arrow.
+4. Body part.
+5. Without a dodge: block with a shield, or parry with a weapon, but not an arrow.
+6. The passive skills and buffs of the attacker. They can break a dodge, a parry or a
+   block. If they do not, a dodge or a parry ends the attack here. A blocked hit
+   cannot be a critical strike.
+7. Without a block, Critical strike rate.
    [From behind](../../combat/combat.md#attacks-from-behind) there is no block and no
-   parry, and every melee hit is a critical strike.
-6. Deduction stack.
+   parry, and every melee hit is a critical strike that ignores all armour.
+8. Deduction stack.
+9. HP.
 
 ## Critical strike
 
-A critical strike does not multiply the damage. Every item in the Deduction
-stack uses its reductions for critical strikes instead of the normal ones.
-During a Knockdown, a critical strike ignores all armour.
+A critical strike does two things:
+
+- The Cutting and Blunt damage of the weapon is multiplied by its Critical damage.
+  Every weapon has its own value. Daggers have the highest one, for example 4, and
+  large hammers have 1. Armour-breaking damage is not multiplied.
+- Every item in the Deduction stack uses its reductions for critical strikes
+  instead of the normal ones.
+
+So a dagger is weak in an open fight, but deadly from
+[behind](../../combat/combat.md#attacks-from-behind), where every melee hit is a
+critical strike. Daggers add little to the Critical strike rate, so that they are
+not as strong from the front.
+
+During a Knockdown, a critical strike ignores all armour. So does every melee hit
+from behind. The ignored items lose no Armour.
 
 ## Armour-breaking damage
 

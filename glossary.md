@@ -72,8 +72,10 @@
 | Dodge rate | External Attribute: the chance to dodge a physical attack, but not an arrow |
 | Hit rate | External Attribute: the chance for a weapon attack to hit |
 | Critical strike rate | External Attribute: the chance for a physical attack to be a critical strike |
-| Critical strike | A hit against which items use their lower reductions. It does not multiply the damage |
+| Critical strike | A hit that multiplies the damage by the Critical damage of the weapon, and against which items use their lower reductions |
+| Critical damage | A weapon property: how many times the damage a critical strike has |
 | Carry capacity | External Attribute: the weight the character can carry |
+| Passive skill | A skill that works by itself, without being used |
 | Buff | A temporary effect on attributes, positive or negative |
 | Load ratio | The weight carried divided by the carry capacity |
 | Blow | The movement of an attack with a weapon: light or medium with one hand, medium or heavy with two. Weapon weight and STR decide which one |

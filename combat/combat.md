@@ -64,8 +64,8 @@ trial values.
 
 - Nobody can block or parry an attack from behind, but it can still miss, and the
   target can dodge it.
-- Every melee hit from behind is a critical strike. Arrows use the normal Critical
-  strike rate.
+- Every melee hit from behind is a critical strike and ignores all armour. Arrows
+  use the normal Critical strike rate, and armour stops them as usual.
 - Hurt does not turn the target round. But when the hit causes a Knockdown, the
   target first turns to the attacker at once and then falls, so that it falls away
   from the attacker. Death does not turn it, because it falls forward. Until it stands, hits from this side are not from behind.
@@ -277,6 +277,36 @@ It has three phases:
 Time to get up = getUpFastestSeconds + (getUpSlowestSeconds - getUpFastestSeconds) * clamp(Load ratio, 0, 1) ^ getUpLoadCurveExponent
 ```
 
+## Passive skills and buffs in an attack
+
+Every attack goes through two lists of passive skills and buffs, one of the target
+and one of the attacker:
+
+```text
+Hit rate -> list of the target -> dodge -> parry or block -> list of the attacker -> critical strike -> armour -> HP
+```
+
+- A list is worked through in its order, and the effects add up.
+- Each entry can have a chance, and a cooldown until it can work again. A passive
+  skill is always in the list, and a buff only until its time is over.
+- Both lists also work for arrows, for attacks from behind and during a Knockdown,
+  unless a skill says otherwise.
+- The list of the attacker works even after a dodge, a parry or a block.
+
+An entry can do one of these things:
+
+| Effect | Example |
+| --- | --- |
+| Avoid the hit. The attack ends at once, and the attacker's list does not work | A chance that the hit does nothing |
+| Change a chance of this attack | More Dodge rate |
+| Change the damage, before the armour | Less damage for a target with few HP |
+| Break the defence | An attack that hits through a dodge, a parry or a block, and does more damage |
+| Wait for the HP | A deadly hit leaves 1 HP |
+
+More Dodge rate from this list counts on top of `highestDodgeRate`. It does not help
+against arrows, when Immobilised or during a Knockdown, because there is no dodge
+then.
+
 ## Poison
 
 - Poison on a weapon only works when the hit costs HP, and its strength depends
@@ -389,5 +419,6 @@ Not now, but when the whole combat system has been discussed:
 
 ## Open items
 
+- The real passive skills and buffs. The demo only has some for tests
 - How strong poison is and how long it lasts
 - All values that are not decided
