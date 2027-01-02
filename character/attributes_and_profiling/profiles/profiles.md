@@ -1,19 +1,30 @@
 # Profiles
 
-The player chooses the profiles when creating a character.
+The player chooses the profiles when creating a character. They never change.
 The name is typed in. All other choices are enums.
 
 | Profile | Input | Values |
 | --- | --- | --- |
 | Name | Text | - |
 | Gender | Enum | Male, Female |
-| Hair style | Enum | Not decided |
-| Hair color | Enum | Not decided |
 | Body type | Set automatically by gender | Male body, Female body |
-| Skin color | Enum | Not decided |
 | Background | Enum | See below |
 
-Hair style, hair color, body type and skin color are the body styles.
+## Appearance
+
+The appearance is how a character looks without items. The player also
+chooses it when creating a character. Every choice is an enum.
+
+| Part | Can change later | Values |
+| --- | --- | --- |
+| Build | No | Male: Standard, Slim, Strong. Female: Standard, Athletic, Attractive |
+| Face | No | Face 1, Face 2 |
+| Skin colour | No | Pale, Fair, Light, Olive, Tan, Brown, Dark Brown, Deep |
+| Hairstyle | Yes | Male: Short, Medium, Long. Female: Long, Ponytail, Bob, Hime Cut, Short. Both: None |
+| Hair colour | Yes | Black, Dark Brown, Brown, Auburn, Red, Blond, Grey, White |
+| Beard | Yes | Only for men: Full Beard, Stubble, Side Whiskers, None |
+
+How a character changes the last three in the game is not decided.
 
 ## Backgrounds
 
@@ -28,10 +39,5 @@ the army. Each character has exactly one. More can be added later.
 | Pickpocket | Steals small things |
 | Brawler | Grew up on the street and likes to fight |
 
-A background affects skills and attributes.
-
-- **Skills:** a newly learned skill starts at 1. If the character's
-  background gives a bonus to that skill, it starts at 2 (1 + 1).
-- **Attributes:** the effect is not decided.
-
-Which skills and attributes each background affects is not decided.
+A background only affects the starting values of the Internal Attributes.
+The Build will affect them too. Neither effect is decided.
